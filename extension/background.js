@@ -16,6 +16,7 @@ chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (!tab.url.startsWith("http")) return;
   console.log("Checked:", tab.url, "->", checkUrl(tab.url));
   const reasons = checkUrl(tab.url);
+  chrome.storage.session.set({ [tabId]: { url: tab.url, reasons } });
   chrome.action.setBadgeText({ tabId, text: reasons.length ? "!" : "OK" });
   chrome.action.setBadgeBackgroundColor({
     tabId,

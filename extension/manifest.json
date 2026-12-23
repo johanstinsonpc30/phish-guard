@@ -5,5 +5,8 @@
   "description": "Flags suspicious URLs and explains why.",
   "permissions": ["tabs", "storage"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_title": "PhishGuard" }
+  "action": {
+    "default_title": "PhishGuard",
+    "default_popup": "popup.html"
+  }
 }
